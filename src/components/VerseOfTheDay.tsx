@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Share2, Bookmark } from "lucide-react";
+import { Share2, Bookmark, BookOpen, MessageCircle, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import heroBackground from "@/assets/hero-background.jpg";
 
@@ -130,63 +131,77 @@ export const VerseOfTheDay = () => {
 
   if (loading) {
     return (
-      <Card className="glass-card p-8 animate-pulse">
-        <div className="h-40 bg-muted rounded-lg"></div>
+      <Card className="glass-card animate-pulse p-8">
+        <div className="h-40 rounded-lg bg-muted"></div>
       </Card>
     );
   }
 
+  const chapterMatch = verse?.reference.match(/^(.*)\s+(\d+)(?::[\d,-]+)?$/);
+  const chapterPath = chapterMatch
+    ? `/bible?book=${encodeURIComponent(chapterMatch[1])}&chapter=${chapterMatch[2]}`
+    : "/bible";
+
   return (
-    <div className="relative overflow-hidden rounded-2xl animate-fade-in-up">
-      {/* Background Image with Overlay */}
-      <div 
-        className="absolute inset-0 bg-cover bg-center"
+    <Card className="glass-card relative isolate overflow-hidden border-accent/20 bg-card/80 p-6 shadow-soft md:p-10">
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 -z-20 bg-cover bg-center opacity-20"
         style={{ backgroundImage: `url(${heroBackground})` }}
-      >
-        <div className="absolute inset-0 bg-gradient-to-b from-primary/80 via-primary/60 to-primary/90"></div>
-      </div>
+      />
+      <div aria-hidden="true" className="absolute inset-0 -z-10 bg-gradient-to-br from-background/95 via-background/85 to-primary/15" />
 
-      {/* Content */}
-      <Card className="relative glass-card border-0 bg-transparent backdrop-blur-xl p-8 md:p-12">
-        <div className="text-center space-y-6">
-          <div className="inline-block">
-            <h2 className="text-sm font-display font-semibold uppercase tracking-wider text-accent mb-2 animate-pulse-glow">
-              ✨ Verse of the Day
-            </h2>
-          </div>
+      <div className="mx-auto max-w-4xl">
+        <div className="mb-5 flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-accent">
+          <Sparkles className="h-4 w-4" />
+          <span>Verse of the day</span>
+        </div>
 
-          <blockquote className="text-xl md:text-3xl font-display font-medium text-white leading-relaxed max-w-3xl mx-auto animate-float">
-            "{verse?.text}"
-          </blockquote>
+        <blockquote className="font-serif text-2xl leading-relaxed text-foreground md:text-4xl">
+          “{verse?.text}”
+        </blockquote>
 
-          <p className="text-accent font-semibold text-lg">
-            — {verse?.reference}
-          </p>
+        <div className="mt-5 flex flex-col gap-5 border-t border-border/70 pt-5 sm:flex-row sm:items-center sm:justify-between">
+          <p className="font-medium text-accent">— {verse?.reference}</p>
 
-          <div className="flex items-center justify-center gap-3 pt-4">
+          <div className="flex flex-wrap items-center gap-2">
+            <Link to={chapterPath}>
+              <Button size="sm" className="gap-2">
+                <BookOpen className="h-4 w-4" />
+                Read chapter
+              </Button>
+            </Link>
+            <Link to="/#daily-reflection">
+              <Button size="sm" variant="outline" className="gap-2">
+                <MessageCircle className="h-4 w-4" />
+                Reflect
+              </Button>
+            </Link>
             <Button
-              variant="outline"
-              size="lg"
+              type="button"
+              variant="ghost"
+              size="icon"
               onClick={handleShare}
-              className="glass-card border-white/30 text-white hover:bg-white/20 hover:border-white/50 transition-all"
+              aria-label="Share verse"
+              title="Share verse"
+              className="h-9 w-9 border border-border/70 bg-background/50"
             >
-              <Share2 className="mr-2 h-5 w-5" />
-              Share
+              <Share2 className="h-4 w-4" />
             </Button>
             <Button
-              variant="outline"
-              size="lg"
+              type="button"
+              variant="ghost"
+              size="icon"
               onClick={handleBookmark}
-              className={`glass-card border-white/30 text-white hover:bg-white/20 hover:border-white/50 transition-all ${
-                isBookmarked ? "bg-accent/20 border-accent" : ""
-              }`}
+              aria-label={isBookmarked ? "Remove saved verse" : "Save verse"}
+              title={isBookmarked ? "Remove saved verse" : "Save verse"}
+              className={`h-9 w-9 border border-border/70 bg-background/50 ${isBookmarked ? "text-accent" : ""}`}
             >
-              <Bookmark className={`mr-2 h-5 w-5 ${isBookmarked ? "fill-accent" : ""}`} />
-              {isBookmarked ? "Saved" : "Save"}
+              <Bookmark className={`h-4 w-4 ${isBookmarked ? "fill-current" : ""}`} />
             </Button>
           </div>
         </div>
       </Card>
-    </div>
+    </Card>
   );
 };

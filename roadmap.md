@@ -7,3 +7,11 @@
 - [x] Deploy and verify licensed passages
 - [x] Verify reader controls and NIV switching on a phone-sized screen
 - [ ] NKJV, NLT, ESV, GNT: waiting on the Bible key that includes them (the current key doesn't serve them)
+
+# Homepage experience
+
+- [ ] Remove the account creation popup from the home screen
+- [ ] Replace the oversized brand header with a useful greeting and reading continuation
+- [ ] Refine the verse-of-the-day presentation for a calmer, more readable feel
+- [ ] Reduce stacked-card fatigue and remove the offline download billboard from Home
+- [ ] Unify quick-action styling and verify the mobile and desktop home screens

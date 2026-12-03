@@ -57,56 +57,63 @@ export const ReadingProgressCard = () => {
         </Link>
       </div>
 
-      {/* Main Progress Ring */}
-      <div className="flex items-center gap-6 mb-6">
-        <div className="relative w-20 h-20">
-          <svg className="w-20 h-20 -rotate-90" viewBox="0 0 80 80">
-            <circle
-              cx="40" cy="40" r="32"
-              className="fill-none stroke-muted"
-              strokeWidth="8"
-            />
-            <circle
-              cx="40" cy="40" r="32"
-              className="fill-none stroke-primary"
-              strokeWidth="8"
-              strokeLinecap="round"
-              strokeDasharray={`${stats.percentage * 2.01} 201`}
-            />
-          </svg>
-          <div className="absolute inset-0 flex items-center justify-center">
-            <span className="text-lg font-bold text-foreground">{stats.percentage}%</span>
+      <div className="mb-5 flex items-center gap-5">
+        {stats.chaptersRead > 0 ? (
+          <div className="relative h-20 w-20 shrink-0">
+            <svg className="h-20 w-20 -rotate-90" viewBox="0 0 80 80" aria-label={`${stats.percentage}% of the Bible read`}>
+              <circle cx="40" cy="40" r="32" className="fill-none stroke-muted" strokeWidth="8" />
+              <circle
+                cx="40" cy="40" r="32"
+                className="fill-none stroke-primary"
+                strokeWidth="8"
+                strokeLinecap="round"
+                strokeDasharray={`${stats.percentage * 2.01} 201`}
+              />
+            </svg>
+            <div className="absolute inset-0 flex items-center justify-center">
+              <span className="text-lg font-bold text-foreground">{stats.percentage}%</span>
+            </div>
           </div>
-        </div>
+        ) : (
+          <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-full bg-primary/10 text-primary">
+            <BookOpen className="h-7 w-7" />
+          </div>
+        )}
 
-        <div className="flex-1 space-y-2">
+        <div className="min-w-0 flex-1 space-y-2">
           <div className="flex items-center gap-2 text-sm">
-            <BookOpen className="h-4 w-4 text-muted-foreground" />
-            <span className="text-muted-foreground">{stats.chaptersRead} of {stats.totalChapters} chapters</span>
+            <BookOpen className="h-4 w-4 shrink-0 text-muted-foreground" />
+            <span className="text-muted-foreground">
+              {stats.chaptersRead > 0
+                ? `${stats.chaptersRead} of ${stats.totalChapters} chapters`
+                : "Your next step is one chapter."}
+            </span>
           </div>
-          <div className="flex items-center gap-2 text-sm">
-            <Target className="h-4 w-4 text-muted-foreground" />
-            <span className="text-muted-foreground">{stats.booksCompleted} books completed</span>
-          </div>
+          {stats.booksCompleted > 0 && (
+            <div className="flex items-center gap-2 text-sm">
+              <Target className="h-4 w-4 shrink-0 text-muted-foreground" />
+              <span className="text-muted-foreground">{stats.booksCompleted} books completed</span>
+            </div>
+          )}
           {lastRead && (
             <div className="flex items-center gap-2 text-sm">
-              <Calendar className="h-4 w-4 text-muted-foreground" />
+              <Calendar className="h-4 w-4 shrink-0 text-muted-foreground" />
               <span className="text-muted-foreground">Last read: {formatDate(lastRead.date)}</span>
             </div>
           )}
         </div>
       </div>
 
-      {/* Continue Reading */}
-      {lastRead && (
-        <Link to="/bible">
-          <Button variant="outline" className="w-full group">
-            <BookOpen className="h-4 w-4 mr-2" />
-            Continue: {lastRead.book} {lastRead.chapter}
-            <ChevronRight className="h-4 w-4 ml-auto group-hover:translate-x-1 transition-transform" />
-          </Button>
-        </Link>
-      )}
+      <Link to={lastRead
+        ? `/bible?book=${encodeURIComponent(lastRead.book)}&chapter=${lastRead.chapter}`
+        : "/bible"}
+      >
+        <Button variant="outline" className="group w-full">
+          <BookOpen className="mr-2 h-4 w-4" />
+          {lastRead ? `Continue: ${lastRead.book} ${lastRead.chapter}` : "Start reading"}
+          <ChevronRight className="ml-auto h-4 w-4 transition-transform group-hover:translate-x-1" />
+        </Button>
+      </Link>
     </Card>
   );
 };

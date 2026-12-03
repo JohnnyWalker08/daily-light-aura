@@ -1,7 +1,7 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { X, Lightbulb, ChevronRight, ChevronLeft, Sparkles } from "lucide-react";
+import { Lightbulb, ChevronRight, ChevronLeft, Sparkles } from "lucide-react";
 
 // Facts that foster trust in the Bible, evidence supporting biblical events, words of wisdom
 const DID_YOU_KNOW_FACTS = [
@@ -98,27 +98,7 @@ const DID_YOU_KNOW_FACTS = [
 ];
 
 export function DidYouKnow() {
-  const [isOpen, setIsOpen] = useState(false);
-  const [factIndex, setFactIndex] = useState(0);
-
-  useEffect(() => {
-    // Check if already shown in this session
-    const hasBeenShown = sessionStorage.getItem("did-you-know-shown");
-    if (!hasBeenShown) {
-      // Show after a short delay
-      const timer = setTimeout(() => {
-        setIsOpen(true);
-        sessionStorage.setItem("did-you-know-shown", "true");
-      }, 1500);
-      return () => clearTimeout(timer);
-    }
-  }, []);
-
-  useEffect(() => {
-    // Pick a random fact on mount
-    const randomIndex = Math.floor(Math.random() * DID_YOU_KNOW_FACTS.length);
-    setFactIndex(randomIndex);
-  }, []);
+  const [factIndex, setFactIndex] = useState(() => Math.floor(Math.random() * DID_YOU_KNOW_FACTS.length));
 
   const fact = DID_YOU_KNOW_FACTS[factIndex];
 
@@ -130,64 +110,32 @@ export function DidYouKnow() {
     setFactIndex((prev) => (prev - 1 + DID_YOU_KNOW_FACTS.length) % DID_YOU_KNOW_FACTS.length);
   };
 
-  if (!isOpen) return null;
-
   return (
-    <div className="fixed inset-0 z-[100] flex items-center justify-center p-4 bg-black/60 backdrop-blur-sm animate-fade-in">
-      <Card className="glass-card w-full max-w-md p-6 animate-fade-in-up">
-        {/* Header */}
-        <div className="flex items-start justify-between mb-4">
-          <div className="flex items-center gap-3">
-            <div className="w-12 h-12 rounded-2xl bg-gradient-to-br from-accent to-accent-glow flex items-center justify-center">
-              <Lightbulb className="h-6 w-6 text-accent-foreground" />
-            </div>
-            <div>
-              <h2 className="text-lg font-display font-bold text-foreground">Did You Know?</h2>
-              <p className="text-xs text-muted-foreground">{fact.category}</p>
-            </div>
+    <Card className="glass-card p-5 md:p-6">
+      <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+        <div className="flex items-start gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-accent/15 text-accent">
+            <Lightbulb className="h-5 w-5" />
           </div>
-          <Button
-            variant="ghost"
-            size="icon"
-            onClick={() => setIsOpen(false)}
-            className="h-8 w-8"
-          >
-            <X className="h-4 w-4" />
+          <div>
+            <p className="text-xs font-semibold uppercase tracking-wider text-accent">{fact.category}</p>
+            <h2 className="mt-1 font-display text-lg font-semibold text-foreground">{fact.title}</h2>
+          </div>
+        </div>
+        <div className="flex shrink-0 items-center gap-1 self-end sm:self-auto">
+          <span className="mr-2 text-xs text-muted-foreground">{factIndex + 1} of {DID_YOU_KNOW_FACTS.length}</span>
+          <Button variant="ghost" size="icon" onClick={prevFact} aria-label="Previous fact" title="Previous fact">
+            <ChevronLeft className="h-4 w-4" />
+          </Button>
+          <Button variant="ghost" size="icon" onClick={nextFact} aria-label="Next fact" title="Next fact">
+            <ChevronRight className="h-4 w-4" />
           </Button>
         </div>
-
-        {/* Content */}
-        <div className="mb-6">
-          <h3 className="text-xl font-display font-semibold text-foreground mb-3 flex items-center gap-2">
-            <Sparkles className="h-5 w-5 text-primary" />
-            {fact.title}
-          </h3>
-          <p className="text-muted-foreground leading-relaxed">{fact.content}</p>
-        </div>
-
-        {/* Navigation */}
-        <div className="flex items-center justify-between">
-          <Button variant="ghost" size="sm" onClick={prevFact}>
-            <ChevronLeft className="h-4 w-4 mr-1" />
-            Previous
-          </Button>
-          <span className="text-xs text-muted-foreground">
-            {factIndex + 1} of {DID_YOU_KNOW_FACTS.length}
-          </span>
-          <Button variant="ghost" size="sm" onClick={nextFact}>
-            Next
-            <ChevronRight className="h-4 w-4 ml-1" />
-          </Button>
-        </div>
-
-        {/* Close Button */}
-        <Button
-          onClick={() => setIsOpen(false)}
-          className="w-full mt-4 bg-gradient-to-r from-primary to-primary-glow"
-        >
-          Start Reading
-        </Button>
-      </Card>
-    </div>
+      </div>
+      <div className="mt-4 flex items-start gap-2 border-t border-border/70 pt-4">
+        <Sparkles className="mt-1 h-4 w-4 shrink-0 text-primary" />
+        <p className="leading-relaxed text-muted-foreground">{fact.content}</p>
+      </div>
+    </Card>
   );
 }
