@@ -19,21 +19,22 @@ export type Database = {
           book: string
           chapter: number
           created_at: string
-          data: Json
+          data: NonNullable<Json>
           id: number
         }
+        ComputedFields: never
         Insert: {
           book: string
           chapter: number
           created_at?: string
-          data: Json
+          data: NonNullable<Json>
           id?: never
         }
         Update: {
           book?: string
           chapter?: number
           created_at?: string
-          data?: Json
+          data?: NonNullable<Json>
           id?: never
         }
         Relationships: []
@@ -46,6 +47,7 @@ export type Database = {
           is_answered: boolean
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
@@ -70,6 +72,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           display_name?: string | null
@@ -95,6 +98,7 @@ export type Database = {
           scripture_ref: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           content: string
           created_at?: string
