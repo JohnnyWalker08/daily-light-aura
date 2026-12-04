@@ -201,7 +201,7 @@ export const VerseOfTheDay = () => {
             </Button>
           </div>
         </div>
-      </Card>
+      </div>
     </Card>
   );
 };

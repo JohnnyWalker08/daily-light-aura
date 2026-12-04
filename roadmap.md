@@ -10,8 +10,8 @@
 
 # Homepage experience
 
-- [ ] Remove the account creation popup from the home screen
-- [ ] Replace the oversized brand header with a useful greeting and reading continuation
-- [ ] Refine the verse-of-the-day presentation for a calmer, more readable feel
-- [ ] Reduce stacked-card fatigue and remove the offline download billboard from Home
-- [ ] Unify quick-action styling and verify the mobile and desktop home screens
+- [x] Remove the account creation popup from the home screen
+- [x] Replace the oversized brand header with a useful greeting and reading continuation
+- [x] Refine the verse-of-the-day presentation for a calmer, more readable feel
+- [x] Reduce stacked-card fatigue and remove the offline download billboard from Home
+- [x] Unify quick-action styling and verify the mobile and desktop home screens
